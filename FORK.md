@@ -2,13 +2,15 @@
 
 ## Layout
 
-| Branch | Worktree | Command | Contents |
+Both branches currently contain the same code: upstream `master` + #4336 (save prompt),
+#4346 (multi-cursor paste, adapted to tcell v3) and PR #4174 (tcell v3, Go 1.26).
+
+| Branch | Worktree | Command | Role |
 |---|---|---|---|
-| `improved` | `/var/home/zs/Projects/Micro` | `micro` | Upstream `master` + small patch set (#4336 save prompt, #4346 multi-cursor paste, ...) |
-| `micro-dev` | `/var/home/zs/Projects/micro-dev` | `micro-dev` | PR #4174 (tcell v3, Go 1.26) + `improved` patches, with multi-cursor paste adapted to the v3 paste event stream |
+| `improved` | `/var/home/zs/Projects/Micro` | `micro` | Daily-use branch |
+| `micro-dev` | `/var/home/zs/Projects/micro-dev` | `micro-dev` | Experimental development branch (fast-forward `improved` to it once verified) |
 
 Both binaries share `~/.config/micro`; settings, colorscheme, bindings and plugins apply to both.
-Use `micro` for daily editing and `micro-dev` to test the tcell v3 work.
 
 ## Build & install
 
@@ -26,6 +28,6 @@ Homebrew's `micro` remains installed as a fallback at `/home/linuxbrew/.linuxbre
 
 ```sh
 git fetch upstream
-git rebase upstream/master improved
-# for the dev branch, merge/rebase upstream/master and rebuild with tools/dev-install.sh
+# merge or rebase upstream/master in micro-dev, test, then fast-forward improved to micro-dev
+# rebuild with tools/dev-install.sh and tools/fork-install.sh
 ```
