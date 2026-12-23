@@ -8,6 +8,7 @@ import (
 
 	"github.com/gdamore/tcell/v3"
 	"github.com/micro-editor/micro/v2/internal/buffer"
+	"github.com/micro-editor/micro/v2/internal/clipboard"
 	"github.com/micro-editor/micro/v2/internal/config"
 	"github.com/micro-editor/micro/v2/internal/display"
 	ulua "github.com/micro-editor/micro/v2/internal/lua"
@@ -467,9 +468,14 @@ func (h *BufPane) HandleEvent(event tcell.Event) {
 			h.pasteBuf.Reset()
 			h.inPaste = false
 			if text != "" {
-				h.paste(text)
-				h.Relocate()
+				ncursors := h.Buf.NumCursors()
+				for _, c := range h.Buf.GetCursors() {
+					h.Buf.SetCurCursor(c.Num)
+					h.Cursor = c
+					h.paste(clipboard.SplitMulti(clipboard.ClipboardReg, text, c.Num, ncursors))
+				}
 			}
+			h.Relocate()
 		}
 	case *tcell.EventKey:
 		// While a bracketed paste is in flight, tcell v3 delivers
